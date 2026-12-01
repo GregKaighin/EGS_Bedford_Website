@@ -1,11 +1,77 @@
 /* ============================================================
-   ENQUIRY FORM
-   Sends the form to Formspree in the background, then shows the
-   thank-you modal. Without JavaScript the form still posts to
-   Formspree directly and the visitor sees Formspree's own
-   confirmation page.
+   EGS Bedford — site scripts (loaded on every page)
    ============================================================ */
 (function () {
+    'use strict';
+
+    /* ---------- Footer year ---------- */
+    const year = document.getElementById('year');
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
+
+    /* ---------- Carousels ----------
+       Slides advance on their own, with a pause / play button underneath
+       (WCAG 2.2.2 requires a way to stop content that moves by itself).
+       Rotation also holds while the carousel is hovered or has keyboard
+       focus, and starts paused for visitors whose device is set to
+       reduce motion. Interval comes from the data-autoplay attribute. */
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll('.carousel[data-autoplay]').forEach(function (el) {
+        const carousel = bootstrap.Carousel.getOrCreateInstance(el, { ride: false, interval: false, pause: false });
+        const delay = parseInt(el.dataset.autoplay, 10) || 6000;
+        const slides = el.querySelector('.carousel-inner');
+        let paused = reduceMotion;
+        let hovering = false;
+        let focused = false;
+        let timer = null;
+
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'btn btn-outline-egs carousel-toggle';
+        el.after(toggle);
+
+        function render() {
+            toggle.textContent = paused ? 'Play slideshow' : 'Pause slideshow';
+            // Screen readers announce slide changes only when the visitor is in control
+            slides.setAttribute('aria-live', paused ? 'polite' : 'off');
+        }
+
+        function schedule() {
+            clearTimeout(timer);
+            if (paused) return;
+            timer = setTimeout(function () {
+                if (!hovering && !focused && !document.hidden) {
+                    carousel.next();
+                }
+                schedule();
+            }, delay);
+        }
+
+        toggle.addEventListener('click', function () {
+            paused = !paused;
+            render();
+            schedule();
+        });
+        // Restart the countdown after any slide change, including manual ones
+        el.addEventListener('slid.bs.carousel', schedule);
+        el.addEventListener('mouseenter', function () { hovering = true; });
+        el.addEventListener('mouseleave', function () { hovering = false; });
+        el.addEventListener('focusin', function () { focused = true; });
+        el.addEventListener('focusout', function (event) {
+            if (!el.contains(event.relatedTarget)) focused = false;
+        });
+
+        render();
+        schedule();
+    });
+
+    /* ---------- Enquiry form ----------
+       Sends the form to Formspree in the background, then shows the
+       thank-you modal. Without JavaScript the form still posts to
+       Formspree directly and the visitor sees Formspree's own
+       confirmation page. */
     const form = document.getElementById('enquiry-form');
     if (!form) return;
 

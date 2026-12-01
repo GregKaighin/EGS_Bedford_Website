@@ -1,64 +1,131 @@
 /* ============================================================
+   DESIGN TOKENS
+   Change a colour here and it updates across the whole site.
+   ============================================================ */
+:root {
+    --egs-orange: #ffa500;
+    --egs-orange-light: #ffb733;
+    --egs-orange-rgb: 255, 165, 0;
+    --egs-ivory: #fffff0;
+    --egs-bg: #221d17;
+    --egs-bg-rgb: 34, 29, 23;
+    --egs-bg-deep: #1a1510;
+    --egs-surface: #2a2420;
+    --egs-input: #2e2820;
+    --egs-input-focus: #332d26;
+    --egs-text: #ddd;
+    --egs-text-soft: #ccc;
+    --egs-text-muted: #aaa;
+    --egs-text-faint: #999;
+}
+
+/* ============================================================
    BASE
    ============================================================ */
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    color: #fffff0;
-    background-color: #221d17;
-    scroll-behavior: smooth;
+    color: var(--egs-ivory);
+    background-color: var(--egs-bg);
+}
+main:focus {
+    outline: none; /* only focused as the skip link's target */
+}
+
+/* Skip link: off-screen until a keyboard user tabs to it */
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 1100; /* above the fixed navbar */
+    padding: 0.6rem 1rem;
+    background: var(--egs-orange);
+    color: var(--egs-bg);
+    font-weight: 700;
+    border-radius: 4px;
+    text-decoration: none;
+    transform: translateY(-200%);
+}
+.skip-link:focus {
+    transform: none;
+    color: var(--egs-bg);
+}
+
+/* Keyboard focus: one clear ring on every interactive element */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+.btn-close:focus-visible,
+.site-nav .nav-link:focus-visible,
+.navbar-toggler:focus-visible,
+.carousel-control-prev:focus-visible,
+.carousel-control-next:focus-visible {
+    outline: 2px solid var(--egs-ivory);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+.carousel-control-prev:focus-visible,
+.carousel-control-next:focus-visible {
+    outline-offset: -6px; /* keep the ring inside the carousel */
+}
+
+/* Inline SVG icons (Font Awesome Free, CC BY 4.0) */
+.icon {
+    height: 1em;
+    width: auto;
+    fill: currentColor;
+    vertical-align: -0.125em;
 }
 
 /* ============================================================
    NAVBAR
+   Colours are set through Bootstrap's navbar variables.
    ============================================================ */
 .site-nav {
-    background: rgba(34, 29, 23, 0.97);
-    border-bottom: 1px solid rgba(255, 165, 0, 0.2);
+    --bs-navbar-color: var(--egs-ivory);
+    --bs-navbar-hover-color: var(--egs-orange);
+    --bs-navbar-active-color: var(--egs-orange);
+    --bs-navbar-brand-color: var(--egs-ivory);
+    --bs-navbar-brand-hover-color: var(--egs-ivory);
+    --bs-navbar-toggler-border-color: var(--egs-orange);
+    --bs-navbar-toggler-focus-width: 0;
+    /* CSS variables can't be used inside a data URI, so the orange is written out here */
+    --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23ffa500' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    background: rgba(var(--egs-bg-rgb), 0.97);
+    border-bottom: 1px solid rgba(var(--egs-orange-rgb), 0.2);
     padding: 0.75rem 0;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
 }
 .nav-logo {
     font-size: 1.4rem;
     font-weight: 700;
-    color: #ffa500;
+    color: var(--egs-orange);
     display: block;
     line-height: 1.1;
     letter-spacing: 2px;
 }
 .nav-logo-sub {
     font-size: 0.65rem;
-    color: #fffff0;
+    color: var(--egs-ivory);
     text-transform: uppercase;
     letter-spacing: 1.5px;
     display: block;
 }
 .site-nav .nav-link {
-    color: #fffff0;
     text-transform: uppercase;
     font-size: 0.8rem;
     letter-spacing: 1.5px;
     padding: 0.5rem 0.9rem;
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, background-color 0.2s ease;
 }
-.site-nav .nav-link:hover,
-.site-nav .nav-link.active {
-    color: #ffa500;
-}
-.nav-cta {
-    background: #ffa500;
-    color: #221d17 !important;
+.site-nav .nav-cta {
+    --bs-nav-link-color: var(--egs-bg);
+    --bs-nav-link-hover-color: var(--egs-bg);
+    background: var(--egs-orange);
     border-radius: 4px;
     font-weight: 700;
 }
-.nav-cta:hover {
-    background: #ffb733;
-    color: #221d17 !important;
-}
-.navbar-toggler {
-    border-color: #ffa500;
-}
-.navbar-toggler-icon {
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23ffa500' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+.site-nav .nav-cta:hover {
+    background: var(--egs-orange-light);
 }
 
 /* ============================================================
@@ -86,7 +153,7 @@ body {
 .hero-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.65) 0%, rgba(34,29,23,0.8) 100%);
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.65) 0%, rgba(var(--egs-bg-rgb), 0.8) 100%);
 }
 .hero-content {
     position: relative;
@@ -96,15 +163,15 @@ body {
 .hero-title {
     font-size: clamp(2.2rem, 6vw, 4rem);
     font-weight: 700;
-    color: #fffff0;
+    color: var(--egs-ivory);
     text-transform: uppercase;
     letter-spacing: 4px;
-    text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
     margin-bottom: 0.5rem;
 }
 .hero-subtitle {
     font-size: clamp(0.9rem, 2vw, 1.15rem);
-    color: #ffa500;
+    color: var(--egs-orange);
     text-transform: uppercase;
     letter-spacing: 3px;
     margin-bottom: 1.5rem;
@@ -128,48 +195,57 @@ body {
 
 /* ============================================================
    BUTTONS
+   Built on Bootstrap's button variables so hover, focus,
+   active and disabled states all stay on-brand.
    ============================================================ */
 .btn-egs {
-    background: #ffa500;
-    color: #221d17;
-    font-weight: 700;
-    font-size: 0.85rem;
+    --bs-btn-color: var(--egs-bg);
+    --bs-btn-bg: var(--egs-orange);
+    --bs-btn-hover-color: var(--egs-bg);
+    --bs-btn-hover-bg: var(--egs-orange-light);
+    --bs-btn-active-color: var(--egs-bg);
+    --bs-btn-active-bg: var(--egs-orange-light);
+    --bs-btn-disabled-color: var(--egs-bg);
+    --bs-btn-disabled-bg: var(--egs-orange);
+    --bs-btn-border-width: 0;
+    --bs-btn-font-weight: 700;
+    --bs-btn-font-size: 0.85rem;
+    --bs-btn-padding-x: 2rem;
+    --bs-btn-padding-y: 0.75rem;
+    --bs-btn-border-radius: 4px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    border: none;
-    border-radius: 4px;
-    padding: 0.75rem 2rem;
-    transition: background 0.2s ease, transform 0.2s ease;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 .btn-egs:hover {
-    background: #ffb733;
-    color: #221d17;
     transform: translateY(-2px);
 }
 .btn-outline-egs {
-    background: transparent;
-    color: #ffa500;
-    border: 1px solid #ffa500;
-    font-weight: 600;
-    font-size: 0.8rem;
+    --bs-btn-color: var(--egs-orange);
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: var(--egs-orange);
+    --bs-btn-hover-color: var(--egs-bg);
+    --bs-btn-hover-bg: var(--egs-orange);
+    --bs-btn-hover-border-color: var(--egs-orange);
+    --bs-btn-active-color: var(--egs-bg);
+    --bs-btn-active-bg: var(--egs-orange);
+    --bs-btn-active-border-color: var(--egs-orange);
+    --bs-btn-font-weight: 600;
+    --bs-btn-font-size: 0.8rem;
+    --bs-btn-padding-x: 1.5rem;
+    --bs-btn-padding-y: 0.5rem;
+    --bs-btn-border-radius: 4px;
     letter-spacing: 1px;
     text-transform: uppercase;
-    border-radius: 4px;
-    padding: 0.5rem 1.5rem;
-    transition: all 0.2s ease;
-}
-.btn-outline-egs:hover {
-    background: #ffa500;
-    color: #221d17;
 }
 
 /* ============================================================
    TRUST BAR
    ============================================================ */
 .trust-bar {
-    background: #1a1510;
-    border-top: 1px solid rgba(255,165,0,0.25);
-    border-bottom: 1px solid rgba(255,165,0,0.25);
+    background: var(--egs-bg-deep);
+    border-top: 1px solid rgba(var(--egs-orange-rgb), 0.25);
+    border-bottom: 1px solid rgba(var(--egs-orange-rgb), 0.25);
     padding: 1.5rem 1rem;
     text-align: center;
 }
@@ -177,7 +253,7 @@ body {
     font-size: 0.7rem;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: #ffa500;
+    color: var(--egs-orange);
     margin-bottom: 1rem;
 }
 .trust-logos {
@@ -196,22 +272,30 @@ body {
 }
 
 /* ============================================================
-   SERVICES
+   SECTION HEADINGS
    ============================================================ */
-.services-section {
-    padding: 5rem 1rem;
-    background-color: #221d17;
-}
-.section-heading {
+.section-heading,
+.about-us-heading,
+.enquiries-heading {
+    position: relative;
     text-align: center;
-    color: #ffa500;
+    color: var(--egs-orange);
     font-size: 1.6rem;
     font-weight: 300;
     text-transform: uppercase;
+    padding-bottom: 1rem;
+}
+.section-heading {
     letter-spacing: 3px;
     margin-bottom: 3rem;
-    padding-bottom: 1rem;
-    position: relative;
+}
+.about-us-heading {
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+}
+.enquiries-heading {
+    letter-spacing: 2px;
+    margin-bottom: 2.5rem;
 }
 .section-heading::after,
 .about-us-heading::after,
@@ -223,32 +307,41 @@ body {
     transform: translateX(-50%);
     width: 2.5rem;
     height: 2px;
-    background: #ffa500;
+    background: var(--egs-orange);
     border-radius: 1px;
 }
+
+/* ============================================================
+   SERVICES
+   ============================================================ */
+.services-section {
+    padding: 5rem 1rem;
+    background-color: var(--egs-bg);
+}
 .service-card {
-    background: #2a2420;
-    border: 1px solid rgba(255,165,0,0.15);
+    background: var(--egs-surface);
+    border: 1px solid rgba(var(--egs-orange-rgb), 0.15);
     border-radius: 8px;
     padding: 2.5rem 1.75rem;
     text-align: center;
     height: 100%;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
     transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 .service-card:hover {
-    border-color: rgba(255,165,0,0.45);
+    border-color: rgba(var(--egs-orange-rgb), 0.45);
     transform: translateY(-5px);
-    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 .service-icon {
-    font-size: 2rem;
-    color: #ffa500;
-    margin-bottom: 1rem;
     display: block;
+    height: 2rem;
+    width: auto;
+    margin: 0 auto 1rem;
+    fill: var(--egs-orange);
 }
 .service-card h3 {
-    color: #fffff0;
+    color: var(--egs-ivory);
     font-size: 1rem;
     font-weight: 600;
     text-transform: uppercase;
@@ -256,7 +349,7 @@ body {
     margin-bottom: 0.75rem;
 }
 .service-card p {
-    color: #aaa;
+    color: var(--egs-text-muted);
     font-size: 0.9rem;
     line-height: 1.6;
     margin: 0;
@@ -268,24 +361,13 @@ body {
 .about-us {
     text-align: center;
     padding: 5rem 1rem;
-    background: #2a2420;
-}
-.about-us .about-us-heading {
-    font-size: 1.6rem;
-    font-weight: 300;
-    color: #ffa500;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 2rem;
-    padding-bottom: 1rem;
-    position: relative;
+    background: var(--egs-surface);
 }
 .about-us p {
     font-size: 1rem;
-    font-weight: 400;
     letter-spacing: 0.5px;
     line-height: 1.8;
-    color: #ddd;
+    color: var(--egs-text);
 }
 
 /* ============================================================
@@ -293,29 +375,29 @@ body {
    ============================================================ */
 .owner-bio {
     padding: 5rem 1.5rem;
-    background-color: #221d17;
+    background-color: var(--egs-bg);
 }
 .owner-portrait {
     width: 200px;
     height: 200px;
     object-fit: cover;
     border-radius: 50%;
-    border: 3px solid #ffa500;
+    border: 3px solid var(--egs-orange);
 }
 .owner-name {
-    color: #ffa500;
+    color: var(--egs-orange);
     font-size: 1.6rem;
     margin-bottom: 0.2rem;
 }
 .owner-title {
-    color: #cccccc;
+    color: var(--egs-text-soft);
     font-size: 0.9rem;
     letter-spacing: 1px;
     text-transform: uppercase;
     margin-bottom: 1rem;
 }
 .owner-bio p {
-    color: #ddd;
+    color: var(--egs-text);
     line-height: 1.8;
 }
 
@@ -324,7 +406,7 @@ body {
    ============================================================ */
 .testimonials-section {
     padding: 5rem 1rem 4rem;
-    background: #2a2420;
+    background: var(--egs-surface);
 }
 .testimonial-card {
     max-width: 720px;
@@ -333,20 +415,20 @@ body {
     padding: 1rem 2rem 3.5rem;
 }
 .testimonial-stars {
-    color: #ffa500;
+    color: var(--egs-orange);
     font-size: 1.4rem;
     letter-spacing: 4px;
     margin-bottom: 1.25rem;
 }
 .testimonial-text {
-    color: #ddd;
+    color: var(--egs-text);
     font-size: 1.05rem;
     line-height: 1.9;
     font-style: italic;
     margin-bottom: 1.25rem;
 }
 .testimonial-author {
-    color: #ffa500;
+    color: var(--egs-orange);
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 2px;
@@ -360,7 +442,7 @@ body {
     height: 8px;
     border-radius: 50%;
     border: none;
-    background-color: #ffa500;
+    background-color: var(--egs-orange);
     opacity: 0.35;
     padding: 8px;
     margin: 0 6px;
@@ -368,44 +450,40 @@ body {
 .testimonial-indicators .active {
     opacity: 1;
 }
+/* Tints Bootstrap's white arrow icons orange */
 #testimonialsCarousel .carousel-control-prev-icon,
 #testimonialsCarousel .carousel-control-next-icon {
     filter: invert(65%) sepia(80%) saturate(500%) hue-rotate(350deg);
 }
 
-/* ============================================================
-   FORM
-   ============================================================ */
-.about-me {
-    padding: 5rem 1rem;
-    background: #221d17;
+/* Pause / play button added under each carousel by main.js */
+.carousel-toggle {
+    display: block;
+    margin: 1.5rem auto 0;
 }
-.enquiries-heading {
-    font-size: 1.6rem;
-    font-weight: 300;
-    margin-bottom: 2.5rem;
-    padding-bottom: 1rem;
-    position: relative;
-    color: #ffa500;
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+
+/* ============================================================
+   ENQUIRIES FORM
+   ============================================================ */
+.enquiries-section {
+    padding: 5rem 1rem;
+    background: var(--egs-bg);
 }
 .form-control {
     margin-bottom: 8px;
-    background-color: #2e2820;
-    border-color: rgba(255,165,0,0.25);
-    color: #fffff0;
+    background-color: var(--egs-input);
+    border-color: rgba(var(--egs-orange-rgb), 0.25);
+    color: var(--egs-ivory);
     letter-spacing: 0.5px;
 }
 .form-control::placeholder {
-    color: #888;
+    color: var(--egs-text-faint); /* 5:1 contrast on the input background */
 }
 .form-control:focus {
-    background-color: #332d26;
-    border-color: #ffa500;
-    color: #fffff0;
-    box-shadow: 0 0 0 0.2rem rgba(255,165,0,0.15);
+    background-color: var(--egs-input-focus);
+    border-color: var(--egs-orange);
+    color: var(--egs-ivory);
+    box-shadow: 0 0 0 0.2rem rgba(var(--egs-orange-rgb), 0.15);
 }
 .center-form {
     padding-top: 0.5rem;
@@ -427,20 +505,23 @@ body {
     height: 1px;
     opacity: 0;
 }
+
+/* Thank-you modal */
 .modal-content {
-    background-color: #2a2420;
-    color: #fffff0;
-    border: 1px solid rgba(255,165,0,0.3);
+    background-color: var(--egs-surface);
+    color: var(--egs-ivory);
+    border: 1px solid rgba(var(--egs-orange-rgb), 0.3);
 }
 .modal-header,
 .modal-footer {
     border: none;
 }
-.btn-close {
-    filter: invert(1) opacity(0.7);
-}
-.btn-close:hover {
-    filter: invert(1) opacity(1);
+.modal .btn-close {
+    /* Bootstrap's close icon redrawn in ivory (variables can't be used inside a data URI) */
+    --bs-btn-close-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fffff0'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414'/%3e%3c/svg%3e");
+    --bs-btn-close-opacity: 0.7;
+    --bs-btn-close-hover-opacity: 1;
+    --bs-btn-close-focus-shadow: none;
 }
 
 /* ============================================================
@@ -454,8 +535,8 @@ body {
    FOOTER
    ============================================================ */
 footer {
-    background: #1a1510;
-    border-top: 1px solid rgba(255,165,0,0.2);
+    background: var(--egs-bg-deep);
+    border-top: 1px solid rgba(var(--egs-orange-rgb), 0.2);
     padding: 2.5rem 1.5rem 1.5rem;
 }
 .footer-inner {
@@ -468,7 +549,7 @@ footer {
     gap: 1rem;
 }
 .footer-brand {
-    color: #ffa500;
+    color: var(--egs-orange);
     font-size: 1.1rem;
     font-weight: 700;
     letter-spacing: 2px;
@@ -476,19 +557,15 @@ footer {
     display: block;
     margin-bottom: 0.25rem;
 }
-.footer-sub {
-    color: #999;
+.footer-sub,
+.footer-copyright {
+    color: var(--egs-text-faint);
     font-size: 0.75rem;
     letter-spacing: 1px;
     text-transform: uppercase;
     margin: 0;
 }
-p.footer-copyright {
-    color: #999;
-    font-size: 0.75rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin: 0;
+.footer-copyright {
     text-align: right;
 }
 
@@ -496,6 +573,20 @@ p.footer-copyright {
    MISC
    ============================================================ */
 .page-break {
-    border-color: rgba(255,165,0,0.15);
+    border-color: rgba(var(--egs-orange-rgb), 0.15);
     margin: 0;
+}
+
+/* Respect visitors who ask their device to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    .btn-egs,
+    .service-card,
+    .site-nav .nav-link,
+    .trust-logos img {
+        transition: none;
+    }
+    .btn-egs:hover,
+    .service-card:hover {
+        transform: none;
+    }
 }

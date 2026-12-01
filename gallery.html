@@ -4,18 +4,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Content Security Policy: the browser only loads resources from this site, the Bootstrap CDN,
+         the placeholder image service and Formspree. GitHub Pages can't send this as an HTTP header. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: https://picsum.photos https://fastly.picsum.photos; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'">
     <meta name="description" content="Gallery of completed electrical and gas projects by EGS Bedford — rewires, boiler installations, consumer unit upgrades and more across Bedfordshire.">
     <meta name="keywords" content="electrical services bedford, gas services bedford, electrician bedfordshire, gas engineer bedford, boiler installation bedford, boiler service bedford, electrical rewire bedford, consumer unit upgrade, landlord certificates bedfordshire, gas safety certificate, electrical inspection certificate, EICR, NICEIC approved contractor, gas safe registered, central heating installation bedford, plumbing bedfordshire, commercial electrician bedford, industrial electrician, three phase wiring, intruder alarm installation bedford, smoke detector installation, EGS Bedford">
     <title>Gallery — EGS Bedford</title>
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="assets/css/style.css" type="text/css" />
+    <link rel="preload" as="image" type="image/webp" href="assets/images/hero/pexels-onics-energy-tall.webp" media="(max-width: 768px)">
+    <link rel="preload" as="image" type="image/webp" href="assets/images/hero/pexels-onics-energy-wide.webp" media="(min-width: 769px)">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous" defer></script>
+    <script src="assets/js/main.js" defer></script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Icons: Font Awesome Free 6.7.2 (https://fontawesome.com), licensed CC BY 4.0, inlined as SVG -->
+
     <header>
-        <nav class="navbar navbar-expand-md fixed-top site-nav">
+        <nav class="navbar navbar-expand-md fixed-top site-nav" aria-label="Main">
             <div class="container">
                 <a class="navbar-brand" href="index.html">
                     <span class="nav-logo">EGS</span>
@@ -29,18 +39,22 @@
                 <div class="collapse navbar-collapse" id="navbarResponsive">
                     <ul class="navbar-nav ms-auto align-items-md-center">
                         <li class="nav-item">
-                            <a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a>
+                            <a class="nav-link" href="index.html"><svg class="icon" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M575.8 255.5c0 18-15 32.1-32 32.1l-32 0 .7 160.2c0 2.7-.2 5.4-.5 8.1l0 16.2c0 22.1-17.9 40-40 40l-16 0c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1L416 512l-24 0c-22.1 0-40-17.9-40-40l0-24 0-64c0-17.7-14.3-32-32-32l-64 0c-17.7 0-32 14.3-32 32l0 64 0 24c0 22.1-17.9 40-40 40l-24 0-31.9 0c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2l-16 0c-22.1 0-40-17.9-40-40l0-112c0-.9 0-1.9 .1-2.8l0-69.7-32 0c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"/></svg> Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="gallery.html"><i class="fa-solid fa-camera"></i> Gallery</a>
+                            <a class="nav-link active" aria-current="page" href="gallery.html"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M149.1 64.8L138.7 96 64 96C28.7 96 0 124.7 0 160L0 416c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-256c0-35.3-28.7-64-64-64l-74.7 0L362.9 64.8C356.4 45.2 338.1 32 317.4 32L194.6 32c-20.7 0-39 13.2-45.5 32.8zM256 192a96 96 0 1 1 0 192 96 96 0 1 1 0-192z"/></svg> Gallery</a>
                         </li>
                         <li class="nav-item ms-md-2">
-                            <a class="nav-link nav-cta" href="index.html#enquiries"><i class="fas fa-comment"></i> Get a Quote</a>
+                            <a class="nav-link nav-cta" href="index.html#enquiries"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M512 240c0 114.9-114.6 208-256 208c-37.1 0-72.3-6.4-104.1-17.9c-11.9 8.7-31.3 20.6-54.3 30.6C73.6 471.1 44.7 480 16 480c-6.5 0-12.3-3.9-14.8-9.9c-2.5-6-1.1-12.8 3.4-17.4c0 0 0 0 0 0s0 0 0 0s0 0 0 0c0 0 0 0 0 0l.3-.3c.3-.3 .7-.7 1.3-1.4c1.1-1.2 2.8-3.1 4.9-5.7c4.1-5 9.6-12.4 15.2-21.6c10-16.6 19.5-38.4 21.4-62.9C17.7 326.8 0 285.1 0 240C0 125.1 114.6 32 256 32s256 93.1 256 208z"/></svg> Get a Quote</a>
                         </li>
                     </ul>
                 </div>
             </div>
         </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+
         <div class="page-hero">
             <div class="hero-overlay"></div>
             <div class="hero-content">
@@ -48,96 +62,92 @@
                 <p class="hero-subtitle">Examples of completed projects across Bedfordshire</p>
             </div>
         </div>
-    </header>
 
-    <section class="gallery-section">
-        <div class="container">
-            <h2 class="section-heading">Completed Projects</h2>
+        <section class="gallery-section">
+            <div class="container">
+                <h2 class="section-heading">Completed Projects</h2>
 
-            <div id="workCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+                <!-- data-autoplay: milliseconds between slides; rotation and its pause button are handled in main.js -->
+                <div id="workCarousel" class="carousel slide carousel-fade" data-autoplay="5000" role="region" aria-roledescription="carousel" aria-label="Completed projects">
 
-                <!-- Indicators -->
-                <div class="carousel-indicators">
-                    <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-                    <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
-                    <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
-                    <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
-                    <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
-                    <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="5" aria-label="Slide 6"></button>
+                    <!-- Indicators -->
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                        <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                        <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                        <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                        <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="5" aria-label="Slide 6"></button>
+                    </div>
+
+                    <!-- Slides (width/height reserve the space so the page doesn't jump as images load) -->
+                    <div class="carousel-inner rounded">
+
+                        <div class="carousel-item active">
+                            <img src="https://picsum.photos/seed/fusebox/1200/600" class="d-block w-100 h-auto" alt="Consumer unit installation" width="1200" height="600">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h3 class="h5">Consumer Unit Installation</h3>
+                                <p>Full consumer unit replacement with RCD protection</p>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item">
+                            <img src="https://picsum.photos/seed/boiler1/1200/600" class="d-block w-100 h-auto" alt="Boiler installation" width="1200" height="600">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h3 class="h5">Boiler Installation</h3>
+                                <p>New combi boiler installation — domestic property</p>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item">
+                            <img src="https://picsum.photos/seed/rewire2/1200/600" class="d-block w-100 h-auto" alt="Full house rewire" width="1200" height="600">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h3 class="h5">Full House Rewire</h3>
+                                <p>Complete rewire of a 4-bedroom property in Bedford</p>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item">
+                            <img src="https://picsum.photos/seed/commercial3/1200/600" class="d-block w-100 h-auto" alt="Commercial installation" width="1200" height="600">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h3 class="h5">Commercial Electrical Installation</h3>
+                                <p>Three-phase power installation for commercial premises</p>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item">
+                            <img src="https://picsum.photos/seed/heating4/1200/600" class="d-block w-100 h-auto" alt="Heating system" width="1200" height="600">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h3 class="h5">Central Heating Installation</h3>
+                                <p>Full central heating system installation and commissioning</p>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item">
+                            <img src="https://picsum.photos/seed/alarm5/1200/600" class="d-block w-100 h-auto" alt="Alarm installation" width="1200" height="600">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h3 class="h5">Alarm System Installation</h3>
+                                <p>Intruder and smoke alarm installation — residential property</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Controls -->
+                    <button class="carousel-control-prev" type="button" data-bs-target="#workCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#workCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+
                 </div>
-
-                <!-- Slides -->
-                <div class="carousel-inner rounded">
-
-                    <div class="carousel-item active">
-                        <img src="https://picsum.photos/seed/fusebox/1200/600" class="d-block w-100" alt="Consumer unit installation">
-                        <div class="carousel-caption d-none d-md-block">
-                            <h5>Consumer Unit Installation</h5>
-                            <p>Full consumer unit replacement with RCD protection</p>
-                        </div>
-                    </div>
-
-                    <div class="carousel-item">
-                        <img src="https://picsum.photos/seed/boiler1/1200/600" class="d-block w-100" alt="Boiler installation">
-                        <div class="carousel-caption d-none d-md-block">
-                            <h5>Boiler Installation</h5>
-                            <p>New combi boiler installation — domestic property</p>
-                        </div>
-                    </div>
-
-                    <div class="carousel-item">
-                        <img src="https://picsum.photos/seed/rewire2/1200/600" class="d-block w-100" alt="Full house rewire">
-                        <div class="carousel-caption d-none d-md-block">
-                            <h5>Full House Rewire</h5>
-                            <p>Complete rewire of a 4-bedroom property in Bedford</p>
-                        </div>
-                    </div>
-
-                    <div class="carousel-item">
-                        <img src="https://picsum.photos/seed/commercial3/1200/600" class="d-block w-100" alt="Commercial installation">
-                        <div class="carousel-caption d-none d-md-block">
-                            <h5>Commercial Electrical Installation</h5>
-                            <p>Three-phase power installation for commercial premises</p>
-                        </div>
-                    </div>
-
-                    <div class="carousel-item">
-                        <img src="https://picsum.photos/seed/heating4/1200/600" class="d-block w-100" alt="Heating system">
-                        <div class="carousel-caption d-none d-md-block">
-                            <h5>Central Heating Installation</h5>
-                            <p>Full central heating system installation and commissioning</p>
-                        </div>
-                    </div>
-
-                    <div class="carousel-item">
-                        <img src="https://picsum.photos/seed/alarm5/1200/600" class="d-block w-100" alt="Alarm installation">
-                        <div class="carousel-caption d-none d-md-block">
-                            <h5>Alarm System Installation</h5>
-                            <p>Intruder and smoke alarm installation — residential property</p>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Controls -->
-                <button class="carousel-control-prev" type="button" data-bs-target="#workCarousel" data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Previous</span>
-                </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#workCarousel" data-bs-slide="next">
-                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Next</span>
-                </button>
-
             </div>
-        </div>
-    </section>
+        </section>
 
-    <script src="https://kit.fontawesome.com/9885b0515b.js" crossorigin="anonymous" defer></script>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-        crossorigin="anonymous"></script>
+    </main>
 
     <footer>
         <div class="footer-inner">
@@ -145,7 +155,7 @@
                 <span class="footer-brand">EGS Bedford</span>
                 <p class="footer-sub">Electrical &amp; Gas Services &middot; Bedfordshire</p>
             </div>
-            <p class="footer-copyright">&copy; EGS Bedford <script>document.write(new Date().getFullYear())</script></p>
+            <p class="footer-copyright">&copy; EGS Bedford <span id="year">2026</span></p>
         </div>
     </footer>
 
